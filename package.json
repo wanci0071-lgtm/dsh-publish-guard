@@ -1,7 +1,7 @@
 {
-  "name": "dsh-publish-guard",
+  "name": "@wanci0071-lgtm/dsh-commit-guard",
   "version": "0.1.0",
-  "description": "publish-guard as a DSH tool: scan a repo for secrets and personal identifiers before you commit.",
+  "description": "提交前的安全检查工具：扫出 API key 和能识别你的个人信息（路径、内网 IP、姓名、主机名、证件号形状）。scanner 核心内置，装好即用。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -11,9 +11,9 @@
   },
   "files": [
     "lib",
+    "vendor",
     "cordis.patch.yml",
     "README.md",
-    "README.en.md",
     "LICENSE"
   ],
   "dsh": {
@@ -28,10 +28,18 @@
     "security",
     "secrets",
     "gitleaks",
-    "privacy"
+    "privacy",
+    "pre-commit"
   ],
   "license": "MIT",
   "engines": {
     "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wanci0071-lgtm/dsh-publish-guard.git"
   }
 }

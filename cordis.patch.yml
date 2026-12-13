@@ -1,16 +1,7 @@
-# dsh-publish-guard 组合包补丁：把扫描工具插件行插入 profile。
-#
-# 需要先在 profile 的 cordis.patch.yml 里指向 publish-guard CLI 的入口
-# （本行 config 会覆盖 bundle 默认值）：
-#
-#   - id: publish-guard
-#     name: 'dsh-publish-guard'
-#     config:
-#       cliPath: E:\path\to\dsh-tools\bin\publish-guard.mjs
-#       timeoutMs: 120000
-#
+# dsh-commit-guard 组合包补丁：把提交前检查工具插件行插入 profile。
+# 扫描核心已内置（vendor/core），不需要额外安装 CLI。
 - insert:
-    - id: publish-guard
-      name: 'dsh-publish-guard'
+    - id: commit-guard
+      name: '@wanci0071-lgtm/dsh-commit-guard'
       config:
         timeoutMs: 120000
